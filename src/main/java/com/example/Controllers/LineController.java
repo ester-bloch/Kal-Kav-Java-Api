@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.DTOs.LineDto;
+import com.example.Searches.SavedSearch;
 import com.example.Services.LineService;
 
 @RestController
@@ -92,10 +93,10 @@ public class LineController {
         cookie.setMaxAge(maxAge);
         response.addCookie(cookie);
     }
-    
+
     @GetMapping("/last")
     public ResponseEntity<Object> getLastSearch(HttpServletResponse response) {
-        if (SavedSearch.LAST_SEARCH != "") {
+        if (SavedSearch.LAST_SEARCH != null && !SavedSearch.LAST_SEARCH.isEmpty()) {
             return getLineStations(SavedSearch.LAST_SEARCH, response);
         }
         return ResponseEntity.notFound().build();
@@ -149,7 +150,7 @@ public class LineController {
         } catch (Exception e) {
             encodedJson = json.toString();
         }
-        setCookie(response,"savedSearches",encodedJson,86400,"/");
+        setCookie(response, "savedSearches", encodedJson, 86400, "/");
         SavedSearch.SAVED_SEARCHES.put(numSearch, Line);
         return ResponseEntity.ok().build();
     }

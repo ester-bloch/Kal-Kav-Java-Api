@@ -15,9 +15,10 @@ import com.example.Repositories.StationRepository;
 public class StationService {
     @Autowired
     private StationRepository StationRepository;
-
+@Autowired
+    private StationConvertor stationConvertor;
     public Optional<List<StationDto>> getAllStations() {
-        List<StationDto> ans = StationConvertor.toDTOList(StationRepository.findAll());
+        List<StationDto> ans = stationConvertor.toDTOList(StationRepository.findAll());
         if (ans != null && !ans.isEmpty())
             return Optional.of(ans);
         return Optional.empty();
@@ -26,14 +27,14 @@ public class StationService {
     public Optional<StationDto> getById(Long id) {
         Optional<Station> ans = StationRepository.findById(id);
         if (ans.isPresent())
-            return Optional.of(StationConvertor.toDTO(ans.get()));
+            return Optional.of(stationConvertor.toDTO(ans.get()));
         return Optional.empty();
     }
 
-    public boolean createStation(StationDto StationDto) {
-        Station Station=StationConvertor.toModel(StationDto);
-        if(!StationRepository.exists(Example.of(Station))){
-        StationRepository.save(Station);
+    public boolean createStation(StationDto stationDto) {
+        Station station = stationConvertor.toModel(stationDto);
+        if(!StationRepository.exists(Example.of(station))){
+        StationRepository.save(station);
         return true;
     }
     return false; 
