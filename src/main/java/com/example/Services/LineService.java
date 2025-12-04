@@ -20,9 +20,14 @@ import com.example.Repositories.LineRepository;
 public class LineService {
     @Autowired
     private LineRepository LineRepository;
+    @Autowired
+    private LineConvertor lineConvertor;
+  
+    @Autowired
+    private StationConvertor stationConvertor;
 
     public Optional<List<LineDto>> getAllLines() {
-        List<LineDto> ans = LineConvertor.toDTOList(LineRepository.findAll());
+        List<LineDto> ans = lineConvertor.toDTOList(LineRepository.findAll());
         if (ans != null && !ans.isEmpty())
             return Optional.of(ans);
         return Optional.empty();
@@ -31,12 +36,12 @@ public class LineService {
     public Optional<LineDto> getById(Long id) {
         Optional<Line> ans = LineRepository.findById(id);
         if (ans.isPresent())
-            return Optional.of(LineConvertor.toDTO(ans.get()));
+            return Optional.of(lineConvertor.toDTO(ans.get()));
         return Optional.empty();
     }
 
     public boolean createLine(LineDto LineDto) {
-        Line Line = LineConvertor.toModel(LineDto);
+        Line Line = lineConvertor.toModel(LineDto);
         if (!LineRepository.exists(Example.of(Line))) {
             LineRepository.save(Line);
             return true;
@@ -61,7 +66,7 @@ public class LineService {
         if (Station_Lines == null || Station_Lines.isEmpty())
             throw new LineNotFoundException("No stations found for line with number " + number + ".");
         List<String> stationNames = Station_Lines.stream()
-                .map(stationLine -> StationConvertor.toDTO(stationLine.getStation())).map(StationDto::getName)
+                .map(stationLine -> stationConvertor.toDTO(stationLine.getStation())).map(StationDto::getName)
                 .toList();
         if (stationNames == null || stationNames.isEmpty())
             throw new LineNotFoundException("No stations found for line with number " + number + ".");

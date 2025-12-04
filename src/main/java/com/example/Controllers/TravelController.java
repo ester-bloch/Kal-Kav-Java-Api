@@ -23,7 +23,7 @@ import com.example.Services.TravelService;
 
 @RestController
 @RequestMapping("/Travels")
-public class TravelConroller {
+public class TravelController {
 
     @Autowired
     public TravelService TravelService;

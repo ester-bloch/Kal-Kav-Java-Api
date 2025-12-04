@@ -14,11 +14,11 @@ import com.example.Repositories.StationRepository;
 @Component
 public class Station_LineConvertor {
     @Autowired
-    private static LineRepository lineRepository;
+    private LineRepository lineRepository;
     @Autowired
-    private static StationRepository stationRepository;
+    private StationRepository stationRepository;
 
-    public static Station_LineDto toDTO(Station_Line stationLine) {
+    public Station_LineDto toDTO(Station_Line stationLine) {
         Station_LineDto stationLineDTO = new Station_LineDto();
         stationLineDTO.setId(stationLine.getId());
         stationLineDTO.setStationOrder(stationLine.getStationOrder());
@@ -27,7 +27,7 @@ public class Station_LineConvertor {
         return stationLineDTO;
     }
 
-    public static Station_Line toModel(Station_LineDto stationLineDTO) {
+    public Station_Line toModel(Station_LineDto stationLineDTO) {
         Station_Line newStation_Line = new Station_Line();
         newStation_Line.setId(stationLineDTO.getId());
         newStation_Line.setStationOrder(stationLineDTO.getStationOrder());
@@ -36,11 +36,11 @@ public class Station_LineConvertor {
         return newStation_Line;
     }
 
-        public static List<Station_LineDto> toDTOList(List<Station_Line> list) {
-            return list.stream().map(Station_LineConvertor::toDTO).collect(Collectors.toList());
-        }
-    
-        public static List<Station_Line> toModelList(List<Station_LineDto> list) {
-            return list.stream().map(Station_LineConvertor::toModel).collect(Collectors.toList());
-        }
+    public List<Station_LineDto> toDTOList(List<Station_Line> list) {
+        return list.stream().map(this::toDTO).collect(Collectors.toList());
     }
+
+    public List<Station_Line> toModelList(List<Station_LineDto> list) {
+        return list.stream().map(this::toModel).collect(Collectors.toList());
+    }
+}

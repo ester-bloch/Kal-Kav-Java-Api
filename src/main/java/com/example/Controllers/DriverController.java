@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 @RestController
 @RequestMapping("/drivers")
-public class DriverControllers {
+public class DriverController {
     
     @Autowired
     public DriverService driverService;

@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "travel")
@@ -24,15 +24,15 @@ public class Travel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @jakarta.persistence.ManyToOne
+    @ManyToOne
     @JoinColumn(name="bus" )
     private Bus bus;
 
-    @jakarta.persistence.ManyToOne
+    @ManyToOne
     @JoinColumn(name = "driver")
     private Driver driver;
 
-    @jakarta.persistence.ManyToOne
+    @ManyToOne
     @JoinColumn(name = "Line")
     private Line line;
 
